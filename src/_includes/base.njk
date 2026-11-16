@@ -20,7 +20,6 @@
         var sc = s.getItem("scene"); if ({{ site.backgrounds | dump | safe }}.indexOf(sc) > -1) d.dataset.scene = sc;
         var w = s.getItem("wood"); if (w) d.dataset.wood = w;
         var f = s.getItem("font"); if (f) d.dataset.font = f;
-        var t = s.getItem("tone"); if (/^#[0-9a-f]{6}$/i.test(t)) d.style.setProperty("--wood-base", t);
       } catch (e) {}
     })();
   </script>
@@ -53,16 +52,6 @@
                   aria-label="Next photograph" title="Next photograph">
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 19h18L15 9l-4 6-2.5-3z" fill="currentColor"/><circle cx="8" cy="7" r="2" fill="currentColor"/></svg>
           </button>
-          {#- TEMPORARY colour tester. To remove: delete from here to the matching end comment,
-              the "tone" block in site.js, the "tone" line in the head script above, and .tone in site.css. #}
-          <label class="knob lacquer tone" title="Try another colour for the buttons">
-            <input type="color" id="tone-input" value="#3b1b1b" aria-label="Button colour">
-          </label>
-          <button class="knob lacquer" id="tone-reset" type="button" hidden
-                  aria-label="Back to the default colour" title="Back to the default colour">
-            <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.1-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M4 3v5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          {#- end of the temporary colour tester #}
         </div>
         <p class="credit">Photographs by {{ site.title }}</p>
       </div>

@@ -41,13 +41,6 @@ Delete the `draft` line to publish it.
 backup folder into `src/assets/bg/`, resized to 2560 and 1280 wide as AVIF and JPEG, with all
 metadata stripped. To add one, add a line there and its name to `backgrounds` in `site.json`.
 
-## The colour tester (temporary)
-
-The round colour-wheel swatch under the menu recolours every wooden surface, saved in this browser
-only. To remove it, delete the block marked TEMPORARY in `src/_includes/base.njk`, the `tone` line
-in that file's head script, the TEMPORARY block in `src/assets/js/site.js` and `.tone` in
-`src/assets/css/site.css`.
-
 ## Credits
 
 - Photographs: Ean Johnson.

@@ -23,7 +23,7 @@
 }
 
 /* The wood. One colour per variant; the lacquer, its sheen, its edge and the glass tint are all
-   mixed from it, so the colour tester (an inline --wood-base on <html>) recolours everything. */
+   mixed from it. Burgundy is the site's colour; the others stay for the styleguide. */
 [data-wood="burgundy"] { --wood-base: #3b1b1b; }  /* rgb(59 27 27) */
 [data-wood="walnut"]   { --wood-base: #4b3322; }
 [data-wood="espresso"] { --wood-base: #2f2620; }
@@ -192,23 +192,6 @@ a.lacquer:active, button.lacquer:active, label.lacquer:active { filter: brightne
 }
 .knob svg { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)); }
 .credit { margin: 0; font-size: 0.8rem; color: var(--text-soft); }
-
-/* TEMPORARY colour tester: a colour wheel ring round the swatch, which is the colour input itself. */
-.tone.lacquer { background-image: conic-gradient(#d65a4a, #d9b04a, #6fae5a, #4aa3b8, #5a6fd6, #b45ad0, #d65a4a); }
-.tone input {
-  width: 1.35rem;
-  height: 1.35rem;
-  padding: 0;
-  border: 1px solid rgb(255 244 228 / 0.7);
-  border-radius: 50%;
-  background: none;
-  cursor: pointer;
-  -webkit-appearance: none;
-  appearance: none;
-}
-.tone input::-webkit-color-swatch-wrapper { padding: 0; }
-.tone input::-webkit-color-swatch { border: 0; border-radius: 50%; }
-.tone input::-moz-color-swatch { border: 0; border-radius: 50%; }
 
 .panel { padding: 2rem clamp(1.2rem, 4vw, 2.6rem) 2.4rem; min-height: 24rem; }
 
