@@ -1,0 +1,15 @@
+{
+  "name": "eanjj",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "eleventy --serve --port 8090",
+    "build": "rm -rf _site && ELEVENTY_ENV=production eleventy",
+    "backgrounds": "bash scripts/make-backgrounds.sh"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/hind": "^5.3.0",
+    "@fontsource/source-sans-3": "^5.3.1"
+  }
+}

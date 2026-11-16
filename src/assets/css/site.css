@@ -1,0 +1,347 @@
+/* eanjj.com
+   A lacquered wooden rail and a pane of smoked glass, over a photograph.
+   Everything tunable is a custom property: change the wood, the glass or the type here. */
+
+/* ---------- fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face { font-family: "Hind"; font-weight: 300; font-display: swap; src: url("../fonts/hind-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hind"; font-weight: 400; font-display: swap; src: url("../fonts/hind-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Hind"; font-weight: 600; font-display: swap; src: url("../fonts/hind-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 300; font-display: swap; src: url("../fonts/source-sans-3-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 400; font-display: swap; src: url("../fonts/source-sans-3-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Source Sans 3"; font-weight: 600; font-display: swap; src: url("../fonts/source-sans-3-latin-600-normal.woff2") format("woff2"); }
+
+/* ---------- tokens ---------- */
+:root {
+  --text: #fffdf9;
+  --text-soft: #e9dfd2;
+  --link-hover: #f3d9ae;
+  --brass: #dcbb86;
+  --text-shadow: 0 1px 3px rgb(0 0 0 / 0.55);
+  --well: rgb(6 4 2 / 0.38);                 /* recessed areas inside the glass */
+  --radius: 1.1rem;
+  --font: "Hind", "Frutiger", "Segoe UI", "Myriad Pro", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* The wood. One colour per variant; the lacquer, its sheen, its edge and the glass tint are all
+   mixed from it, so the colour tester (an inline --wood-base on <html>) recolours everything. */
+[data-wood="burgundy"] { --wood-base: #3b1b1b; }  /* rgb(59 27 27) */
+[data-wood="walnut"]   { --wood-base: #4b3322; }
+[data-wood="espresso"] { --wood-base: #2f2620; }
+[data-wood="chestnut"] { --wood-base: #6b3d22; }
+
+[data-font="hind"]   { --font: "Hind", "Frutiger", "Segoe UI", "Myriad Pro", "Helvetica Neue", Arial, sans-serif; }
+[data-font="source"] { --font: "Source Sans 3", "Frutiger", "Segoe UI", "Myriad Pro", "Helvetica Neue", Arial, sans-serif; }
+
+/* ---------- base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+/* 90%: everything below is sized in rem, so this one number sets the scale of the whole site. */
+html { font-size: 90%; background: #1a140e; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  padding: 1rem 1rem 2rem;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  line-height: 1.6;
+  text-shadow: var(--text-shadow);
+}
+
+/* The photograph: a fixed layer, so it stays put on phones too. */
+.scenery {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-color: #2a2a1c;
+  background-image: var(--bg-jpg);
+  background-image: image-set(var(--bg-avif) type("image/avif"), var(--bg-jpg) type("image/jpeg"));
+  background-size: cover;
+  background-position: center;
+}
+@media (max-width: 900px) {
+  .scenery {
+    background-image: var(--bg-jpg-s);
+    background-image: image-set(var(--bg-avif-s) type("image/avif"), var(--bg-jpg-s) type("image/jpeg"));
+  }
+}
+
+a { color: inherit; }
+h1, h2, h3 { font-weight: 300; line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 5vw, 2.9rem); }
+h2 { font-size: 1.6rem; margin-top: 2.2rem; }
+h3 { font-size: 1.25rem; font-weight: 400; margin-top: 1.5rem; }
+p { margin: 0.9rem 0 0; }
+img { max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+/* ---------- the two surfaces ---------- */
+
+/* Lacquered wood: a soft vertical fall of colour, a faint grain, and a rounded sheen on top. */
+.lacquer {
+  --w-hi: color-mix(in oklab, var(--wood-base), #fff4e6 20%);
+  --w-lo: color-mix(in oklab, var(--wood-base), #000 58%);
+  --w-edge: color-mix(in oklab, var(--wood-base) 30%, rgb(255 238 216 / 0.5));
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--text);
+  background-color: var(--wood-base);
+  background-image:
+    radial-gradient(ellipse 150% 100% at 50% -42%, rgb(255 248 236 / 0.26), rgb(255 248 236 / 0.07) 68%, transparent 69%),
+    repeating-linear-gradient(97deg, rgb(0 0 0 / 0.035) 0 1px, transparent 1px 7px, rgb(255 240 220 / 0.02) 7px 8px, transparent 8px 15px),
+    linear-gradient(180deg, var(--w-hi), var(--wood-base) 46%, var(--w-lo));
+  border: 1px solid var(--w-edge);
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 228 / 0.28),
+    inset 0 -3px 8px rgb(0 0 0 / 0.3),
+    0 6px 14px -6px rgb(0 0 0 / 0.65);
+  transition: filter 0.15s ease, box-shadow 0.15s ease;
+}
+a.lacquer:hover, button.lacquer:hover, label.lacquer:hover { filter: brightness(1.14) saturate(1.05); }
+a.lacquer:active, button.lacquer:active, label.lacquer:active { filter: brightness(0.9); }
+
+/* Smoked glass, tinted a little by the wood. */
+.glass {
+  background-color: color-mix(in oklab, var(--wood-base) 20%, rgb(10 7 5 / 0.6));
+  border: 1px solid rgb(255 242 226 / 0.2);
+  border-radius: var(--radius);
+  box-shadow: inset 0 1px 0 rgb(255 250 240 / 0.12), 0 20px 44px -20px rgb(0 0 0 / 0.75);
+  -webkit-backdrop-filter: blur(10px) saturate(1.1);
+  backdrop-filter: blur(10px) saturate(1.1);
+}
+
+/* ---------- the frame: a rail on the left, the page on the right ---------- */
+.frame {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  max-width: 72rem;
+  margin: clamp(0.5rem, 5vh, 3.5rem) auto 0;
+}
+
+.rail {
+  position: sticky;
+  top: 1.25rem;
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.4rem 1.1rem 1.1rem;
+}
+
+.masthead { padding: 0 0.3rem; }
+.site-name {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 300;
+  line-height: 1.05;
+  text-decoration: none;
+}
+.tagline {
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid color-mix(in oklab, var(--brass), transparent 55%);
+  font-size: 0.95rem;
+  line-height: 1.35;
+  color: var(--text-soft);
+}
+
+.nav { display: grid; gap: 0.5rem; }
+.btn {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.35rem 1rem;
+  border-radius: 0.75rem;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+.btn[aria-current="page"] {
+  border-color: color-mix(in oklab, var(--brass), transparent 15%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 244 228 / 0.3),
+    inset 0 -3px 8px rgb(0 0 0 / 0.3),
+    0 0 0 3px color-mix(in oklab, var(--brass), transparent 78%),
+    0 6px 14px -6px rgb(0 0 0 / 0.65);
+}
+.btn[aria-current="page"]::after {
+  content: "";
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--brass);
+  box-shadow: 0 0 6px var(--brass);
+}
+
+.rail-foot { display: grid; gap: 0.6rem; padding: 0 0.3rem; }
+.controls { display: flex; gap: 0.45rem; }
+.knob {
+  display: inline-grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0;
+  border-radius: 50%;
+  font: inherit;
+  cursor: pointer;
+}
+.knob svg { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.5)); }
+.credit { margin: 0; font-size: 0.8rem; color: var(--text-soft); }
+
+/* TEMPORARY colour tester: a colour wheel ring round the swatch, which is the colour input itself. */
+.tone.lacquer { background-image: conic-gradient(#d65a4a, #d9b04a, #6fae5a, #4aa3b8, #5a6fd6, #b45ad0, #d65a4a); }
+.tone input {
+  width: 1.35rem;
+  height: 1.35rem;
+  padding: 0;
+  border: 1px solid rgb(255 244 228 / 0.7);
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.tone input::-webkit-color-swatch-wrapper { padding: 0; }
+.tone input::-webkit-color-swatch { border: 0; border-radius: 50%; }
+.tone input::-moz-color-swatch { border: 0; border-radius: 50%; }
+
+.panel { padding: 2rem clamp(1.2rem, 4vw, 2.6rem) 2.4rem; min-height: 24rem; }
+
+/* ---------- reading text ---------- */
+.prose { max-width: 66ch; }
+.prose a { text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.prose a:hover { color: var(--link-hover); }
+.prose ul, .prose ol { padding-left: 1.4rem; margin: 0.9rem 0 0; }
+.prose li + li { margin-top: 0.25rem; }
+.prose blockquote {
+  margin: 1.2rem 0 0;
+  padding: 0.2rem 1rem 0.9rem;
+  background: var(--well);
+  border-left: 3px solid var(--brass);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.prose code {
+  font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  font-size: 0.88em;
+  padding: 0.1em 0.35em;
+  background: var(--well);
+  border-radius: 4px;
+}
+.prose pre {
+  margin: 1.2rem 0 0;
+  padding: 0.9rem 1rem;
+  overflow-x: auto;
+  background: var(--well);
+  border: 1px solid rgb(255 242 226 / 0.15);
+  border-radius: 0.5rem;
+  line-height: 1.45;
+}
+.prose pre code { padding: 0; background: none; }
+.prose hr { border: 0; border-top: 1px solid rgb(255 242 226 / 0.25); margin: 2rem 0 0; }
+
+.post h1 { margin-top: 0.4rem; }
+.crumb { margin: 0; font-size: 0.95rem; }
+.crumb a { text-decoration: none; }
+.meta { margin-top: 0.4rem; font-size: 0.95rem; color: var(--text-soft); }
+.badge {
+  display: inline-block;
+  padding: 0 0.5em;
+  border: 1px solid var(--brass);
+  border-radius: 99px;
+  color: var(--brass);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.empty { color: var(--text-soft); }
+
+/* ---------- link cards: projects and posts ---------- */
+.cards, .post-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.75rem; }
+.cards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+
+.card, .post-row {
+  display: grid;
+  align-content: start;
+  gap: 0.15rem;
+  height: 100%;
+  padding: 0.8rem 1.1rem 0.9rem;
+  border-radius: 0.9rem;
+  text-decoration: none;
+  line-height: 1.35;
+}
+.card strong, .post-row strong { font-size: 1.2rem; font-weight: 400; }
+.card span, .post-row .summary, .post-row time { font-size: 0.95rem; color: var(--text-soft); }
+a.card strong::after { content: " \2197\FE0E"; color: var(--brass); }
+.card-quiet { opacity: 0.8; }
+
+/* ---------- the music bar (hidden until there are tracks) ---------- */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.9rem 0.35rem 0.4rem;
+  border-radius: 99px;
+  font-size: 0.95rem;
+}
+.player-btn {
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border: 1px solid rgb(255 238 216 / 0.45);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, rgb(255 240 222 / 0.35), rgb(0 0 0 / 0.3) 72%);
+  color: var(--text);
+  font-size: 0.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.player-btn:hover { filter: brightness(1.25); }
+.player-title { color: var(--text-soft); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- styleguide only ---------- */
+.sg-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); margin-top: 1rem; }
+.sg-sample { padding: 0.9rem; border-radius: 0.9rem; background: var(--well); display: grid; gap: 0.7rem; justify-items: start; }
+.sg-sample .btn { width: 100%; }
+.sg-row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; align-items: center; }
+.sg-pick {
+  padding: 0.4rem 1rem;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-size: 0.95rem;
+  text-shadow: inherit;
+  cursor: pointer;
+}
+.sg-pick[aria-pressed="true"] { border-color: var(--brass); box-shadow: 0 0 0 3px color-mix(in oklab, var(--brass), transparent 75%); }
+
+/* ---------- narrow screens: the rail becomes a bar on top ---------- */
+@media (max-width: 760px) {
+  .frame { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; margin-top: 0; }
+  .rail {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1rem;
+  }
+  .masthead { padding: 0; }
+  .site-name { font-size: 1.8rem; }
+  .nav { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr)); grid-row: 2; }
+  .rail .player { grid-column: 1 / -1; }
+  .rail-foot { grid-column: 2; grid-row: 1; align-self: start; padding: 0; }
+  .credit { display: none; }
+}
+@media (max-width: 520px) {
+  body { font-size: 1.125rem; padding: 0.75rem 0.75rem 1.5rem; }
+  .tagline { font-size: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

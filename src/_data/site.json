@@ -1,0 +1,26 @@
+{
+  "title": "Ean Johnson",
+  "url": "https://eanjj.com",
+  "description": "Essays, software and photographs by Ean Johnson.",
+  "taglines": [
+    "a breath of fresh air",
+    "best viewed with the windows open",
+    "old books, old interfaces, new arguments"
+  ],
+  "nav": [
+    {
+      "label": "Home",
+      "url": "/"
+    },
+    {
+      "label": "Blog",
+      "url": "/blog/"
+    }
+  ],
+  "backgrounds": [
+    "pines-morning",
+    "oak-mist",
+    "meadow-pines"
+  ],
+  "tracks": []
+}

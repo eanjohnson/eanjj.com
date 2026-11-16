@@ -1,0 +1,9 @@
+---
+layout: base.njk
+---
+<article class="prose post">
+  <p class="crumb"><a href="/blog/">&larr; Blog</a></p>
+  <h1>{{ title }}</h1>
+  <p class="meta"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if draft %} · <span class="badge">draft</span>{% endif %}</p>
+  {{ content | safe }}
+</article>

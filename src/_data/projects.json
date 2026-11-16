@@ -1,0 +1,27 @@
+[
+  {
+    "name": "GalaxyVita",
+    "blurb": "Super Mario Galaxy on the PS Vita, by recompilation.",
+    "url": "https://github.com/eanjohnson/galaxyvita"
+  },
+  {
+    "name": "InfinityMP",
+    "blurb": "Two-player Disney Infinity 3.0 on PC: split screen and online.",
+    "url": "https://github.com/eanjohnson/InfinityMP"
+  },
+  {
+    "name": "Feather",
+    "blurb": "Angry Birds, running in the browser.",
+    "url": "https://feather.eanjj.com"
+  },
+  {
+    "name": "Darling fork",
+    "blurb": "A macOS layer for Linux, pushed toward iOS apps.",
+    "url": ""
+  },
+  {
+    "name": "Greenhouse",
+    "blurb": "Win32 games on Xbox Dev Mode.",
+    "url": ""
+  }
+]

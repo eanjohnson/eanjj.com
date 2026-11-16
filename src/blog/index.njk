@@ -1,0 +1,20 @@
+---
+layout: base.njk
+title: Blog
+---
+<h1>Blog</h1>
+{%- if collections.posts.length %}
+<ul class="post-list">
+  {%- for post in collections.posts %}
+  <li>
+    <a class="post-row lacquer" href="{{ post.url }}">
+      <strong>{{ post.data.title }}{% if post.data.draft %} <span class="badge">draft</span>{% endif %}</strong>
+      <time datetime="{{ post.date | isoDate }}">{{ post.date | longDate }}</time>
+      {%- if post.data.summary %}<span class="summary">{{ post.data.summary }}</span>{% endif %}
+    </a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">Nothing published yet. The first essay is being written.</p>
+{%- endif %}

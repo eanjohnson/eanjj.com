@@ -1,0 +1,72 @@
+---
+layout: base.njk
+title: Styleguide
+eleventyExcludeFromCollections: true
+---
+<div class="prose">
+  <h1>Styleguide</h1>
+  <p>Every piece of the site in one place. The buttons below apply a choice to the whole site in
+  this browser, so you can walk around with it. To make one permanent, change
+  <code>data-wood</code> or <code>data-font</code> at the top of <code>src/_includes/base.njk</code>.
+  The round swatch under the menu tries any colour at all; the arrow next to it puts the wood back.</p>
+</div>
+
+<h2>The wood</h2>
+<div class="sg-grid">
+  {%- set woods = [
+    { id: "burgundy", name: "Burgundy", note: "The default. Deep wine red, rgb(59, 27, 27)." },
+    { id: "espresso", name: "Espresso", note: "Nearly black, brown in the sheen." },
+    { id: "walnut", name: "Walnut", note: "Dark, warm brown." },
+    { id: "chestnut", name: "Chestnut", note: "Clearly brown, a touch of red." }
+  ] %}
+  {%- for w in woods %}
+  <div class="sg-sample" data-wood="{{ w.id }}">
+    <span class="btn lacquer">{{ w.name }}</span>
+    <span>{{ w.note }}</span>
+    <button class="sg-pick lacquer" type="button" data-pick="wood" value="{{ w.id }}">Use {{ w.name | lower }}</button>
+  </div>
+  {%- endfor %}
+</div>
+
+<h2>The typeface</h2>
+<div class="sg-grid">
+  <div class="sg-sample" data-font="hind" style="font-family: var(--font)">
+    <span style="font-size:2.2rem;font-weight:300;line-height:1.1">Hind Light</span>
+    <span>The quick brown fox jumps over the lazy dog. 0123456789. Rounder and wider, the closer of the two to Frutiger.</span>
+    <button class="sg-pick lacquer" type="button" data-pick="font" value="hind">Use Hind</button>
+  </div>
+  <div class="sg-sample" data-font="source" style="font-family: var(--font)">
+    <span style="font-size:2.2rem;font-weight:300;line-height:1.1">Source Sans Light</span>
+    <span>The quick brown fox jumps over the lazy dog. 0123456789. Narrower and a little more bookish.</span>
+    <button class="sg-pick lacquer" type="button" data-pick="font" value="source">Use Source Sans</button>
+  </div>
+</div>
+
+<h2>Menu buttons</h2>
+<div class="sg-row">
+  <span class="btn lacquer" style="min-width:12rem">Resting</span>
+  <span class="btn lacquer" style="min-width:12rem" aria-current="page">Current page</span>
+</div>
+
+<h2>Link cards</h2>
+<ul class="cards">
+  <li><a class="card lacquer" href="#"><strong>A linked project</strong><span>One line about what it is.</span></a></li>
+  <li><div class="card lacquer card-quiet"><strong>Not public yet</strong><span>Named, without a link.</span></div></li>
+</ul>
+
+<h2>The music bar</h2>
+<p>Hidden on the real site until there are tracks. This is only how it will look.</p>
+<div class="player lacquer" style="width:fit-content;margin-top:1rem">
+  <button class="player-btn" type="button" aria-label="Play">&#9654;</button>
+  <button class="player-btn" type="button" aria-label="Next track">&#9197;</button>
+  <span class="player-title">Track title · Artist</span>
+</div>
+
+<div class="prose">
+  <h2>Reading text</h2>
+  <p>Body text is about 17px at regular weight with a soft shadow, held to about sixty-five
+  characters a line. <a href="#">A link looks like this.</a></p>
+  <blockquote><p>A quotation sits in a recessed well with a brass rule.</p></blockquote>
+  <h3>A third-level heading</h3>
+  <p>Inline <code>code</code>, and a <span class="badge">badge</span>.</p>
+</div>

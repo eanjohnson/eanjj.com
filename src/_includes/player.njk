@@ -1,0 +1,7 @@
+{# The music bar. Rendered on the landing page once site.tracks has entries;
+   the behaviour in site.js is a later pass. #}
+<div class="player lacquer" id="player" data-tracks='{{ site.tracks | dump | safe }}'>
+  <button class="player-btn" type="button" data-act="toggle" aria-label="Play">&#9654;</button>
+  <button class="player-btn" type="button" data-act="next" aria-label="Next track">&#9197;</button>
+  <span class="player-title">Nothing playing</span>
+</div>
