@@ -287,6 +287,12 @@ a.card strong::after { content: " \2197\FE0E"; color: var(--brass); }
 .belief .earlier summary { cursor: pointer; color: var(--brass); }
 .belief .earlier ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
 .belief .why-changed { color: var(--text); }
+.belief.follows { margin-left: 1.5rem; }
+.belief .rests-on { margin: 0.35rem 0 0; font-size: 0.9rem; color: var(--text-soft); }
+.belief .rests-on a { color: inherit; text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.belief .why blockquote { margin: 0.6rem 0 0; padding-left: 0.9rem; border-left: 2px solid var(--brass); color: var(--text-soft); }
+.belief .why blockquote p:last-child { font-size: 0.9rem; }
+@media (max-width: 600px) { .belief.follows { margin-left: 0.75rem; } }
 .status-settled { color: var(--text); border-color: var(--text-soft); }
 .status-changed { color: var(--link-hover); border-color: var(--link-hover); }
 

@@ -26,19 +26,21 @@ Delete the `draft` line to publish it.
 
 ## Add a belief
 
-`/beliefs/` lists what you believe, one Markdown file per claim in `src/beliefs/`. The page and its
-menu button only appear on the real site once at least one belief isn't a draft.
+`/beliefs/` lists what you believe, one Markdown file per claim in `src/beliefs/`. The intro above
+the list is the body of `src/beliefs.md`. The page, its intro and its menu button only appear on the
+real site once at least one belief isn't a draft.
 
     ---
     title: The claim, as one sentence.
-    status: working        # settled | working | changed
     order: 10              # lower comes first
+    restsOn: other-belief  # optional: the file name (no .md) of the belief this follows from
+    status: settled        # optional badge: settled | working | changed
     since: 2026-11-28      # optional
     essay: /blog/my-post/  # optional: where you argue for it
     essayTitle: My post
     draft: true
     ---
-    Why you believe it, in a sentence or two. Optional.
+    Why you believe it. Optional.
 
 When you change your mind, don't delete the old wording. Rewrite `title`, set `status: changed`,
 and add the old one:

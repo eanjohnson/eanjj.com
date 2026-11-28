@@ -1,23 +1,29 @@
 ---
 layout: base.njk
-title: Beliefs
-description: What Ean Johnson believes, and where he argues for it.
 ---
+{#- The /beliefs/ page. Its intro is the body of src/beliefs.md; each claim is a file in src/beliefs/. #}
 {%- set labels = { settled: "Settled", working: "Working on it", changed: "Changed my mind" } %}
 <div class="prose">
-<h1>Beliefs</h1>
-<p class="lede">What I believe, and where I argue for it. When I change my mind, the old version stays here, struck through and dated.</p>
+<h1>{{ title }}</h1>
+{%- if collections.beliefs.length %}
+<div class="lede">{{ content | safe }}</div>
+{%- endif %}
 </div>
 
 {%- if collections.beliefs.length %}
 <ul class="belief-list">
   {%- for b in collections.beliefs %}
-  <li class="belief" id="{{ b.page.fileSlug }}">
+  <li class="belief{% if b.data.restsOn %} follows{% endif %}" id="{{ b.page.fileSlug }}">
+    {%- if b.data.status or b.data.draft or b.data.since %}
     <p class="belief-head">
-      <span class="badge status-{{ b.data.status or 'working' }}">{{ labels[b.data.status] or labels.working }}</span>
+      {%- if b.data.status %}<span class="badge status-{{ b.data.status }}">{{ labels[b.data.status] or b.data.status }}</span>{% endif %}
       {%- if b.data.draft %} <span class="badge">draft</span>{% endif %}
       {%- if b.data.since %} <time class="since" datetime="{{ b.data.since | isoDate }}">since {{ b.data.since | longDate }}</time>{% endif %}
     </p>
+    {%- endif %}
+    {%- if b.data.restsOn %}{% for p in collections.beliefs %}{% if p.page.fileSlug == b.data.restsOn %}
+    <p class="rests-on">Follows from <a href="#{{ p.page.fileSlug }}">{{ p.data.title }}</a></p>
+    {%- endif %}{% endfor %}{% endif %}
     <h2 class="claim"><a href="#{{ b.page.fileSlug }}">{{ b.data.title }}</a></h2>
     {%- if b.content | trim %}
     <div class="prose why">{{ b.content | safe }}</div>
