@@ -12,6 +12,16 @@ export default function (eleventyConfig) {
     api.getFilteredByGlob("src/blog/posts/*.md").sort((a, b) => b.date - a.date)
   );
 
+  // One file per belief in src/beliefs/. They only feed the /beliefs/ page (no page of their own;
+  // see src/beliefs/beliefs.11tydata.js). Lowest `order` first, then by title.
+  eleventyConfig.addCollection("beliefs", (api) =>
+    api.getFilteredByGlob("src/beliefs/*.md").sort(
+      (a, b) =>
+        (a.data.order ?? 100) - (b.data.order ?? 100) ||
+        String(a.data.title).localeCompare(String(b.data.title))
+    )
+  );
+
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-US", {
       year: "numeric", month: "long", day: "numeric", timeZone: "UTC",

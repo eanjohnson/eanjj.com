@@ -36,8 +36,11 @@
 
       <nav class="nav" aria-label="Site">
         {%- for item in site.nav %}
+        {#- An item with `collection` only shows once that collection has something in it. #}
+        {%- if not item.collection or collections[item.collection].length %}
         {%- set current = (page.url == item.url) or (item.url != "/" and page.url.startsWith(item.url)) %}
         <a class="btn lacquer" href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endif %}
         {%- endfor %}
       </nav>
 
