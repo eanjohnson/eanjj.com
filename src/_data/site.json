@@ -15,6 +15,11 @@
     {
       "label": "Blog",
       "url": "/blog/"
+    },
+    {
+      "label": "Beliefs",
+      "url": "/beliefs/",
+      "collection": "beliefs"
     }
   ],
   "backgrounds": [

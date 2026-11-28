@@ -1,0 +1,43 @@
+---
+layout: base.njk
+title: Beliefs
+description: What Ean Johnson believes, and where he argues for it.
+---
+{%- set labels = { settled: "Settled", working: "Working on it", changed: "Changed my mind" } %}
+<div class="prose">
+<h1>Beliefs</h1>
+<p class="lede">What I believe, and where I argue for it. When I change my mind, the old version stays here, struck through and dated.</p>
+</div>
+
+{%- if collections.beliefs.length %}
+<ul class="belief-list">
+  {%- for b in collections.beliefs %}
+  <li class="belief" id="{{ b.page.fileSlug }}">
+    <p class="belief-head">
+      <span class="badge status-{{ b.data.status or 'working' }}">{{ labels[b.data.status] or labels.working }}</span>
+      {%- if b.data.draft %} <span class="badge">draft</span>{% endif %}
+      {%- if b.data.since %} <time class="since" datetime="{{ b.data.since | isoDate }}">since {{ b.data.since | longDate }}</time>{% endif %}
+    </p>
+    <h2 class="claim"><a href="#{{ b.page.fileSlug }}">{{ b.data.title }}</a></h2>
+    {%- if b.content | trim %}
+    <div class="prose why">{{ b.content | safe }}</div>
+    {%- endif %}
+    {%- if b.data.essay %}
+    <p class="argued">Argued in <a href="{{ b.data.essay }}">{{ b.data.essayTitle or "the essay" }}</a></p>
+    {%- endif %}
+    {%- if b.data.changed and b.data.changed.length %}
+    <details class="earlier">
+      <summary>What I used to think</summary>
+      <ul>
+        {%- for c in b.data.changed %}
+        <li><s>{{ c.was }}</s>{% if c.date %} <time datetime="{{ c.date | isoDate }}">(until {{ c.date | longDate }})</time>{% endif %}{% if c.why %}<br><span class="why-changed">{{ c.why }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+    </details>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p class="empty">Nothing here yet.</p>
+{%- endif %}

@@ -24,11 +24,36 @@ Add a Markdown file to `src/blog/posts/`. The file name becomes the address (`my
 
 Delete the `draft` line to publish it.
 
+## Add a belief
+
+`/beliefs/` lists what you believe, one Markdown file per claim in `src/beliefs/`. The page and its
+menu button only appear on the real site once at least one belief isn't a draft.
+
+    ---
+    title: The claim, as one sentence.
+    status: working        # settled | working | changed
+    order: 10              # lower comes first
+    since: 2026-11-28      # optional
+    essay: /blog/my-post/  # optional: where you argue for it
+    essayTitle: My post
+    draft: true
+    ---
+    Why you believe it, in a sentence or two. Optional.
+
+When you change your mind, don't delete the old wording. Rewrite `title`, set `status: changed`,
+and add the old one:
+
+    changed:
+      - was: The old wording.
+        date: 2026-12-01
+        why: What changed your mind.
+
 ## Where things are
 
 | What | Where |
 |---|---|
 | The biography | `src/index.md` |
+| Beliefs, one file each | `src/beliefs/` |
 | Project tiles on the landing page | `src/_data/projects.json` |
 | Title, taglines, menu, background list, music tracks | `src/_data/site.json` |
 | Colours, the wood, type | `src/assets/css/site.css` (tokens at the top) |

@@ -264,6 +264,32 @@ a.lacquer:active, button.lacquer:active, label.lacquer:active { filter: brightne
 a.card strong::after { content: " \2197\FE0E"; color: var(--brass); }
 .card-quiet { opacity: 0.8; }
 
+/* ---------- beliefs: one recessed well per claim ---------- */
+.lede { color: var(--text-soft); }
+.belief-list { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.9rem; max-width: 66ch; }
+.belief {
+  padding: 0.9rem 1.2rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--well);
+  border-left: 3px solid var(--brass);
+  scroll-margin-top: 1rem;
+}
+.belief-head { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.belief .since { font-size: 0.9rem; color: var(--text-soft); }
+.belief .claim { margin-top: 0.45rem; font-size: 1.45rem; font-weight: 400; }
+.belief .claim a { color: inherit; text-decoration: none; }
+.belief .claim a:hover { color: var(--link-hover); }
+.belief .why > :first-child { margin-top: 0.5rem; }
+.belief .why p { margin: 0.5rem 0 0; }
+.belief .argued { margin: 0.6rem 0 0; font-size: 0.95rem; }
+.belief .argued a { text-decoration-color: var(--brass); text-underline-offset: 3px; }
+.belief .earlier { margin-top: 0.6rem; font-size: 0.95rem; color: var(--text-soft); }
+.belief .earlier summary { cursor: pointer; color: var(--brass); }
+.belief .earlier ul { margin: 0.4rem 0 0; padding-left: 1.2rem; }
+.belief .why-changed { color: var(--text); }
+.status-settled { color: var(--text); border-color: var(--text-soft); }
+.status-changed { color: var(--link-hover); border-color: var(--link-hover); }
+
 /* ---------- the music bar (hidden until there are tracks) ---------- */
 .player {
   display: flex;
