@@ -4,7 +4,6 @@ title: Beliefs
 description: What Ean Johnson believes, and why.
 permalink: /beliefs/
 ---
-<!-- Ean's preface, from the vault's Beliefs note (11/28/26). It only shows once a belief is live. -->
 Most people are way too afraid and polarized when it comes to differing opinions, especially beliefs held by few.
 
 Reason is the first and last line of defense before violence.

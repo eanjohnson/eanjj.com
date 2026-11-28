@@ -6,7 +6,6 @@
 title: "An objective American identity has to be rooted in Christianity."
 order: 12
 restsOn: god-and-morality
-draft: true
 ---
 For so long, America's identity has been like a tide; thrown around endlessly with no conclusion.
 

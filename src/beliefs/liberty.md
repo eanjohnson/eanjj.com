@@ -1,7 +1,6 @@
 ---
 title: "Liberty is the freedom to do what's right, not to do whatever you want. (Galatians 5:13)"
 order: 20
-draft: true
 ---
 After reading and considering this verse in Galatians, my mind has changed a LOT on social politics.
 

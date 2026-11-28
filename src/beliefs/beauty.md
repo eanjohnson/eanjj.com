@@ -1,7 +1,6 @@
 ---
 title: "Beauty is objective."
 order: 60
-draft: true
 ---
 Psalm 50:2 says "Out of Zion, the perfection of beauty, God shines forth."
 

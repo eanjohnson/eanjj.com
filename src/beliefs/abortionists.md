@@ -2,7 +2,6 @@
 title: "Abortionists (medical personnel) should be jailed."
 order: 41
 restsOn: abortion
-draft: true
 ---
 Because of this, abortionists are committing murder, and the most serial culprits should be prosecuted as such.
 

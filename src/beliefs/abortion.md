@@ -1,7 +1,6 @@
 ---
 title: "Abortion is murder."
 order: 40
-draft: true
 ---
 My pastor once wisely told me that the abortion debate isn't a political issue, rather that it's a spiritual/religious issue.
 

@@ -1,7 +1,6 @@
 ---
 title: "America should build as many AI data centers as necessary to win in the global AI arms race against China."
 order: 30
-draft: true
 ---
 We are in a new cold war, and I truly believe that our lives and livelihood are at stake.
 
